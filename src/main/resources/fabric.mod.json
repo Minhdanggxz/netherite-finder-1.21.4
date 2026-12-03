@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "netheritefinder",
+  "version": "${version}",
+  "name": "Netherite Finder",
+  "description": "Quet ancient debris bang palette chunk, gom cum, ve hop + tracer xuyen tuong.",
+  "authors": ["you"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.example.netheritefinder.NetheriteFinderClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "~1.21.4",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
