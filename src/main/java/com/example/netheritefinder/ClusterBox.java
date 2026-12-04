@@ -1,6 +1,6 @@
 package com.example.netheritefinder;
 
-/** Hop bao 1 cum debris. exposed = cum co it nhat 1 mat tiep xuc khong khi/chat long. */
+/** Hop bao 1 cum debris. exposed = flag "bi lap": palette co debris nhung getBlockState khong thay block nao. */
 public record ClusterBox(int minX, int minY, int minZ, int maxX, int maxY, int maxZ,
                          boolean exposed, int count) {
 

@@ -40,13 +40,13 @@ public final class Renderer {
         for (ClusterBox b : Scanner.results) {
             boolean ex = b.exposed();
             boxes.add(new double[]{b.minX(), b.minY(), b.minZ(), b.maxX() + 1, b.maxY() + 1, b.maxZ() + 1,
-                    ex ? 0.2 : 0.2, ex ? 1.0 : 0.6, 1.0});
+                    0.6, 0.25, 1.0, 1.0});
         }
         if (Config.highlightItems) {
             for (Entity e : mc.world.getEntities()) {
                 if (e instanceof ItemEntity ie && isNetheriteItem(ie.getStack().getItem())) {
                     Box bb = ie.getBoundingBox().expand(0.1);
-                    boxes.add(new double[]{bb.minX, bb.minY, bb.minZ, bb.maxX, bb.maxY, bb.maxZ, 1.0, 0.6, 0.1});
+                    boxes.add(new double[]{bb.minX, bb.minY, bb.minZ, bb.maxX, bb.maxY, bb.maxZ, 1.0, 0.65, 0.2, 2.0});
                 }
             }
         }
@@ -55,6 +55,7 @@ public final class Renderer {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         RenderSystem.disableDepthTest(); // xuyen tuong
+        RenderSystem.disableCull();      // van thay hop khi dung ben trong
         RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
 
         // To mau
@@ -80,6 +81,7 @@ public final class Renderer {
         BufferRenderer.drawWithGlobalProgram(lines.end());
 
         RenderSystem.lineWidth(1f);
+        RenderSystem.enableCull();
         RenderSystem.enableDepthTest();
         RenderSystem.disableBlend();
     }
@@ -88,6 +90,7 @@ public final class Renderer {
         float x1 = (float) (d[0] - cam.x), y1 = (float) (d[1] - cam.y), z1 = (float) (d[2] - cam.z);
         float x2 = (float) (d[3] - cam.x), y2 = (float) (d[4] - cam.y), z2 = (float) (d[5] - cam.z);
         float r = (float) d[6], g = (float) d[7], bl = (float) d[8];
+        a = Math.min(1f, a * (float) d[9]);
         // bottom
         q(b, m, x1,y1,z1, x2,y1,z1, x2,y1,z2, x1,y1,z2, r,g,bl,a);
         // top

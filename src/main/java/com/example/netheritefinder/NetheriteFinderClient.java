@@ -41,7 +41,8 @@ public class NetheriteFinderClient implements ClientModInitializer {
             if (!Config.enabled) return;
             MinecraftClient mc = MinecraftClient.getInstance();
             if (mc.player == null) return;
-            String s = Scanner.results.size() + " shown / " + Scanner.totalFound + " found";
+            long hidden = Scanner.results.stream().filter(ClusterBox::exposed).count();
+            String s = Scanner.results.size() + " shown (" + hidden + " bi lap) / " + Scanner.totalFound + " found";
             ctx.drawTextWithShadow(mc.textRenderer, "netherite-finder: " + s, 6, 6, 0x55AAFF);
         });
     }

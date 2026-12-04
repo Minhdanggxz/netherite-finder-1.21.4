@@ -10,7 +10,7 @@ public final class Config {
     /** So hop toi da hien thi ("%s shown"). */
     public static int maxBoxes = 64;
     /** Do mo cua phan to mau (fill-opacity). */
-    public static float fillOpacity = 0.25f;
+    public static float fillOpacity = 0.3f;
     /** Highlight item netherite roi tren dat. */
     public static boolean highlightItems = true;
 
