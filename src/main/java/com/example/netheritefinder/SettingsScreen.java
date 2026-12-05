@@ -27,7 +27,7 @@ public class SettingsScreen extends Screen {
             Config.enabled = v;
             if (!v) { Scanner.results = java.util.List.of(); Scanner.all = java.util.List.of(); }
         }));
-        addDrawableChild(toggle(right, y, "Tracer", Config.tracers, v -> Config.tracers = v));
+        addDrawableChild(toggle(right, y, "Tracer hop", Config.tracers, v -> Config.tracers = v));
 
         y += ROW_H;
         addDrawableChild(toggle(left, y, "Highlight item rot", Config.highlightItems, v -> Config.highlightItems = v));

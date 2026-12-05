@@ -45,13 +45,13 @@ public final class Renderer {
                     visited ? 1.0 : restored ? 0.2 : 0.6,
                     visited ? 1.0 : restored ? 0.9 : 0.25,
                     visited ? 1.0 : restored ? 0.3 : 1.0,
-                    1.0, visited ? 1.0 : 0.0});
+                    1.0, visited ? 1.0 : 0.0, 0.0});
         }
         if (Config.highlightItems) {
             for (Entity e : mc.world.getEntities()) {
                 if (e instanceof ItemEntity ie && isNetheriteItem(ie.getStack().getItem())) {
                     Box bb = ie.getBoundingBox().expand(0.1);
-                    boxes.add(new double[]{bb.minX, bb.minY, bb.minZ, bb.maxX, bb.maxY, bb.maxZ, 1.0, 0.65, 0.2, 2.0, 0.0});
+                    boxes.add(new double[]{bb.minX, bb.minY, bb.minZ, bb.maxX, bb.maxY, bb.maxZ, 1.0, 0.65, 0.2, 2.0, 0.0, 1.0});
                 }
             }
         }
@@ -77,10 +77,12 @@ public final class Renderer {
         RenderSystem.lineWidth(2f);
         BufferBuilder lines = Tessellator.getInstance().begin(VertexFormat.DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
         for (double[] d : boxes) outline(lines, m, d, cam);
-        if (Config.tracers) {
+        {
             Vec3d look = mc.player.getRotationVec(ctx.tickCounter().getTickDelta(false)).multiply(1.0);
             for (double[] d : boxes) {
                 if (d[10] != 0) continue; // khong ve tracer toi hop da vao
+                boolean isItem = d[11] != 0;
+                if (!isItem && !Config.tracers) continue; // tat tracer chi tat tracer hop, tracer item luon ve
                 float cx = (float) ((d[0] + d[3]) / 2 - cam.x);
                 float cy = (float) ((d[1] + d[4]) / 2 - cam.y);
                 float cz = (float) ((d[2] + d[5]) / 2 - cam.z);
