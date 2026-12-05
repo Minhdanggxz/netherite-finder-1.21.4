@@ -57,6 +57,8 @@ public final class Scanner {
                 for (WorldChunk chunk : chunks) scanChunk(chunk, boxes);
 
                 boxes.removeIf(Visited::isRemoved);
+                // Section da thay block debris that (count > 0) = da lo -> khong ve hop
+                if (!Config.drawVisible) boxes.removeIf(b -> !b.exposed());
                 all = new ArrayList<>(boxes);
 
                 // section bi lap (flag) truoc, roi khoang cach binh phuong

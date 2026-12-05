@@ -18,6 +18,8 @@ public final class Config {
     public static volatile int maxBoxes = 64;
     /** Do mo cua phan to mau, 0..1. */
     public static volatile float fillOpacity = 0.3f;
+    /** Ve ca hop cua section da thay debris lo ra (mac dinh tat de do che tam nhin). */
+    public static volatile boolean drawVisible = false;
     /** Highlight item netherite roi tren dat. */
     public static boolean highlightItems = true;
     /** Roi khoi hop bao nhieu giay thi xoa hop do. */
@@ -27,6 +29,7 @@ public final class Config {
 
     private static class Data {
         boolean tracers = true;
+        boolean drawVisible = false;
         int maxBoxes = 64;
         float fillOpacity = 0.3f;
         boolean highlightItems = true;
@@ -45,6 +48,7 @@ public final class Config {
             Data d = GSON.fromJson(Files.readString(f), Data.class);
             if (d == null) return;
             tracers = d.tracers;
+            drawVisible = d.drawVisible;
             maxBoxes = Math.max(1, d.maxBoxes);
             fillOpacity = Math.max(0f, Math.min(1f, d.fillOpacity));
             highlightItems = d.highlightItems;
@@ -57,6 +61,7 @@ public final class Config {
         try {
             Data d = new Data();
             d.tracers = tracers;
+            d.drawVisible = drawVisible;
             d.maxBoxes = maxBoxes;
             d.fillOpacity = fillOpacity;
             d.highlightItems = highlightItems;

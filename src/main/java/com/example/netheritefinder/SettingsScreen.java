@@ -31,8 +31,7 @@ public class SettingsScreen extends Screen {
 
         y += ROW_H;
         addDrawableChild(toggle(left, y, "Highlight item rot", Config.highlightItems, v -> Config.highlightItems = v));
-        addDrawableChild(ButtonWidget.builder(Text.literal("Khoi phuc hop da xoa"), b -> Visited.restore())
-                .dimensions(right, y, COL_W, 20).build());
+        addDrawableChild(toggle(right, y, "Ve hop da lo", Config.drawVisible, v -> Config.drawVisible = v));
 
         y += ROW_H;
         addDrawableChild(new Slider(left, y, "So hop toi da", 1, 512, Config.maxBoxes, "", v -> Config.maxBoxes = v));
@@ -44,6 +43,10 @@ public class SettingsScreen extends Screen {
                 v -> Config.removeDelaySeconds = v));
         addDrawableChild(new Slider(right, y, "Quet moi", 5, 100, Config.scanIntervalTicks, " tick",
                 v -> Config.scanIntervalTicks = v));
+
+        y += ROW_H;
+        addDrawableChild(ButtonWidget.builder(Text.literal("Khoi phuc hop da xoa"), b -> Visited.restore())
+                .dimensions(this.width / 2 - 100, y, 200, 20).build());
 
         y += ROW_H + 10;
         addDrawableChild(ButtonWidget.builder(Text.literal("Xong"), b -> this.close())
