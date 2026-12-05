@@ -21,6 +21,8 @@ public final class Scanner {
 
     public static volatile List<ClusterBox> results = List.of();
     public static volatile int totalFound = 0;
+    /** Tat ca hop (truoc khi cat theo maxBoxes), dung de theo doi vao/ra hop. */
+    public static volatile List<ClusterBox> all = List.of();
 
     private Scanner() {}
 
@@ -33,6 +35,7 @@ public final class Scanner {
         ClientPlayerEntity player = mc.player;
         if (world == null || player == null) {
             results = List.of();
+            all = List.of();
             return;
         }
         if (!DONE.compareAndSet(true, false)) return;
@@ -52,6 +55,9 @@ public final class Scanner {
             try {
                 List<ClusterBox> boxes = new ArrayList<>();
                 for (WorldChunk chunk : chunks) scanChunk(chunk, boxes);
+
+                boxes.removeIf(Visited::isRemoved);
+                all = new ArrayList<>(boxes);
 
                 // section bi lap (flag) truoc, roi khoang cach binh phuong
                 boxes.sort(Comparator

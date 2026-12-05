@@ -38,15 +38,20 @@ public final class Renderer {
         // Gom cac hop can ve: {minX,minY,minZ,maxX,maxY,maxZ,r,g,b}
         List<double[]> boxes = new ArrayList<>();
         for (ClusterBox b : Scanner.results) {
-            boolean ex = b.exposed();
+            // Hop da vao: bo mau, chi ve khung trang
+            boolean visited = Visited.isVisited(b);
+            boolean restored = Visited.isRestored(b);
             boxes.add(new double[]{b.minX(), b.minY(), b.minZ(), b.maxX() + 1, b.maxY() + 1, b.maxZ() + 1,
-                    0.6, 0.25, 1.0, 1.0});
+                    visited ? 1.0 : restored ? 0.2 : 0.6,
+                    visited ? 1.0 : restored ? 0.9 : 0.25,
+                    visited ? 1.0 : restored ? 0.3 : 1.0,
+                    1.0, visited ? 1.0 : 0.0});
         }
         if (Config.highlightItems) {
             for (Entity e : mc.world.getEntities()) {
                 if (e instanceof ItemEntity ie && isNetheriteItem(ie.getStack().getItem())) {
                     Box bb = ie.getBoundingBox().expand(0.1);
-                    boxes.add(new double[]{bb.minX, bb.minY, bb.minZ, bb.maxX, bb.maxY, bb.maxZ, 1.0, 0.65, 0.2, 2.0});
+                    boxes.add(new double[]{bb.minX, bb.minY, bb.minZ, bb.maxX, bb.maxY, bb.maxZ, 1.0, 0.65, 0.2, 2.0, 0.0});
                 }
             }
         }
@@ -59,10 +64,14 @@ public final class Renderer {
         RenderSystem.setShader(ShaderProgramKeys.POSITION_COLOR);
 
         // To mau
-        BufferBuilder fill = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_COLOR);
-        float a = Config.fillOpacity;
-        for (double[] d : boxes) fillBox(fill, m, d, cam, a);
-        BufferRenderer.drawWithGlobalProgram(fill.end());
+        boolean anyFill = false;
+        for (double[] d : boxes) if (d[10] == 0) { anyFill = true; break; }
+        if (anyFill) {
+            BufferBuilder fill = Tessellator.getInstance().begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_COLOR);
+            float a = Config.fillOpacity;
+            for (double[] d : boxes) if (d[10] == 0) fillBox(fill, m, d, cam, a);
+            BufferRenderer.drawWithGlobalProgram(fill.end());
+        }
 
         // Vien + tracer
         RenderSystem.lineWidth(2f);
@@ -71,6 +80,7 @@ public final class Renderer {
         if (Config.tracers) {
             Vec3d look = mc.player.getRotationVec(ctx.tickCounter().getTickDelta(false)).multiply(1.0);
             for (double[] d : boxes) {
+                if (d[10] != 0) continue; // khong ve tracer toi hop da vao
                 float cx = (float) ((d[0] + d[3]) / 2 - cam.x);
                 float cy = (float) ((d[1] + d[4]) / 2 - cam.y);
                 float cz = (float) ((d[2] + d[5]) / 2 - cam.z);
